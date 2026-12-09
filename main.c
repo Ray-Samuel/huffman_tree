@@ -39,12 +39,11 @@ int main()
     generate_codes(root, code, 0, table);
 
     printf("Digite uma mensagem: ");
-    scanf("%1023s", message);
+    scanf("%1023c", &message);
 
     encode_message(message, table);
 
     destroy_tree(root);
     destroy_table(table);
     free(nodes);
-
 }

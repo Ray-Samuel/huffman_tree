@@ -90,16 +90,15 @@ void generate_codes(Node *node, char *code, int depth, char **table)
         //generate_codes
         unsigned char index = (unsigned char)node->symbol; //<-- Esse valor é o próprio símbolo;
 
-        code[depth] = '\0'; //<-- Isso fecha a string exatamente após o código ser totalmente feito;
-
-        table[index] = malloc((depth + 1) * sizeof(char)); // <-- Isso aloca memória exatamente no índice do equivalente número do símbolo baseado na tabela ASCII. Como exemplo da letra 'a' que na tabela é 97, esse código aloca memória na posição 97 do vetor. O tammanho da alocação é sempre a profundidade +1, a profundidade define quantos caracteres o código gerado vai ter +1 para o \0 de fechamendo da string;
+        code[depth] = '\0';
+        table[index] = malloc((depth + 1) * sizeof(char)); 
 
         if(table[index] == NULL)
         {
             return;
         }
 
-        strcpy(table[index], code); //<-- Isso copia caractere por caractere para o endereço, não é feito atribuição pois por atribuição ele só iria receber o primeiro bit da string e queremos passar todos, incluindo o \0;
+        strcpy(table[index], code);
 
 
         printf("%c: %s\n", node->symbol, code);
@@ -120,7 +119,6 @@ void encode_message(const char *message, char **table)
     }
 
 
-    //Isso aqui só verifica se todos os caracteres da mensagem já foram cadastrados, se não foi retorna com mensagem de erro.
     for(int i = 0; message[i] != '\0'; i++)
     {
         unsigned char index = (unsigned char)message[i];
@@ -132,7 +130,6 @@ void encode_message(const char *message, char **table)
         }
     }
 
-    //Isso aqui percorre cada caractere da mensagem digitada até encontrar o caractere de fechamento da string (\0). Em cada iteração ele define que o index é o caractere na posição i daquela string e então printa o valor na tabela correspondente ao caractere. A exemplo da palavra 'banana', o primeiro caractere é 'b', na tabela ASCII é o número 98, index começa como 'b' e é imprimido table[98] (a tabela no índice 98). Isso funciona pois previamente colocamos nessa posição o bit representante a esse caractere proveniente da decodificação de Huffman;
     for(int i = 0; message[i] != '\0'; i++)
     {
         unsigned char index = (unsigned char)message[i];
